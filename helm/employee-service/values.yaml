@@ -2,7 +2,7 @@ replicaCount: 2
 
 image:
   repository: rahulkishorparida/employee-service
-  tag: "6f258bd03700cf02627ec25cf390e45d4d032989"
+  tag: "4f6f43a2e8ac0eb8d1992513a725abcc2c558deb"
   pullPolicy: IfNotPresent
 
 alerts:
