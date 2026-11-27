@@ -1,0 +1,19 @@
+{{- if and .Values.monitoring.enabled .Values.monitoring.scrapeConfig.enabled }}
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: employee-service
+  namespace: {{ .Release.Namespace }}
+  labels:
+    release: kube-prometheus-stack
+    app: employee-service
+spec:
+  scrapeInterval: {{ .Values.monitoring.scrapeConfig.interval }}
+  metricsPath: {{ .Values.monitoring.scrapeConfig.path }}
+
+  staticConfigs:
+    - targets:
+        - {{ .Values.monitoring.scrapeConfig.target | quote }}
+{{- end }}
+
+

@@ -80,9 +80,15 @@ monitoring:
   enabled: true
 
   serviceMonitor:
+    enabled: false
+    interval: 15s
+    path: /actuator/prometheus
+
+  scrapeConfig:
     enabled: true
     interval: 15s
     path: /actuator/prometheus
+    target: employee-service.dev.svc.cluster.local:80
 
 rollout:
   canary:
