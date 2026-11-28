@@ -91,6 +91,7 @@ spec:
       ports:
         - protocol: TCP
           port: 15090
-
+        - protocol: TCP
+          port: 8080  
 
  
